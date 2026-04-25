@@ -1,0 +1,26 @@
+<h1>
+Products
+</h1>
+
+<%= link_to "Criar produto", new_product_path %>
+
+<% @products.each do |product| %>
+    <p> 
+        <%= product.name %>
+        <br>
+        <%= product.price %> 
+        <br>
+        <%= product.quantity %> 
+        <br>
+        <%= link_to "Ver Produto", product %>
+
+        <%= button_to "Apagar", 
+        product, 
+        method: :delete, 
+        form: { data: { turbo_confirm: "Deseja realmente apagar?" } } 
+        %>
+        
+    </p>
+<% end %>
+
+
